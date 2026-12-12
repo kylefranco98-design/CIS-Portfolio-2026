@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+    <title>The First, First Responders: Inside 9-1-1 Public Safety</title>
+    <link rel="stylesheet" href="style_v2.css">
+</head>
+<body>
+
+<header id="top">
+	<div class="badge">PUBLIC SAFETY EDUCATION</div>
+	<h1>The First, First Responders</h1>
+	<p>Understanding 9-1-1 operations and supporting the dispatchers behind the telephone.</p>
+</header>
+
+<!-- Navigation -->
+	<nav class="navbar">
+		<a href="#lifeline">The Unseen Lifeline</a>
+		<a href="#public-help">Caller Guide</a>
+		<a href="#advocacy">Dispatcher Treatment</a>
+		<a href="#myths">Myth vs. Fact</a>
+		<a href="#resources">Resources</a>
+		<a href="cis120_updated_portfolio_page_v3.html">Portfolio</a>
+	</nav>
+
+<main>
+<!--Section 1 -->
+	 <section id="lifeline" class="card">
+	<h2>The Unseen Lifeline</h2>
+	
+	<p>Every day millions of people dial 9-1-1 during their worst moments. Before a police officer arrives on scene, before a fire truck rolls out, before the paramedics arrive a <strong>9-1-1 dispatcher or telecommunicator</strong> is already there. They are the calm voice in the chaos, gathering critical information, providing life-saving medical instructions over the phone, and keeping field responders safe.</p>
+	
+	<img src="dispatchcenter.jpg" alt="Female sitting at a dispatch console while talking on the phone">
+	<p class="caption">This is what a typical dispatch center might look like.</p>
+	</section>
+	
+<!--Section 2 -->
+	<section id="public-help" class="card">
+	<h2>How the Public Can Help in an Emergency</h2>
+	<p>Knowing what to expect when you call 9-1-1 saves critical seconds. Follow these steps if you need to call 9-1-1.</p>
+	
+	<ul>
+		<li><strong>Know Your Location First:</strong> Cell phones do not always pinpoint your exact address or apartment. State your location immediately so help can be sent even if the call gets disconnected.</li>
+		<li><strong>Answer the Questions:</strong> Dispatchers ask specific questions while simultaneously sending units. Answering their questions does not delay help—it prepares responders for what they are walking into.</li>
+		<li><strong>Do Not Hang Up:</strong> If you dial 9-1-1 by accident, stay on the line and tell the dispatcher you are safe. Hanging up forces them to callback or send police to check on you.</li>
+		<li><strong>Text 9-1-1 When Needed:</strong> In many areas, you can text 9-1-1 if you are hard of hearing or if speaking loudly puts you in danger. Check with your local police department via their NON-EMERGENCY line if you are able to text 9-1-1. Most Massachusetts agencies are able to do this.</li>
+	</ul>
+	
+	</section>
+	
+<!--Section 3 -->
+	<section id="advocacy" class="card highlight-card">
+	<h2>How 9-1-1 Dispatchers Are Treated</h2>
+	
+	<p>Despite assisting callers through CPR, childbirth, or active shooter events, 9-1-1 telecommunicators face several systemic challenges across the United States:</p>
+	
+	<ul>
+		<li><strong>Outdated Federal Classifications:</strong> For decades, the federal government classified 9-1-1 dispatchers as "Office and Administrative Support" or clerical workers rather than "Protective Service Occupations." This misclassification affects pay, retirement benefits, and mental health support for telecommunicators.</li>
+		<li><strong>High Trauma, Low Recognition:</strong> Telecommunicators experience trauma and PTSD at rates comparable to field first responders. Despite that, they rarely receive the closure or public recognition after the call ends.</li>
+		<li><strong>Severe Staffing Shortages:</strong> Mandatory overtime is all too common in dispatch centers, 12-16 hour shifts with high stress have caused nationwide staffing shortages in emergency communications.</li>
+	</ul>
+	
+	<a href="https://www.911training.net/post/for-those-who-wear-the-headset">
+	   <img src="thingoldline.svg" alt="Black and white American flag with one gold stripe.">
+	</a>
+	<p class="caption">The Thin Gold Line represents those who work in emergency communications.</p>
+	</section>
+	
+<!--Section 4 -->
+	<section id="myths" class="card">
+	<h2>Test Your 9-1-1 Knowledge</h2>
+	
+	<p>Click the button below to reveal a common myth vs. reality about 9-1-1 dispatchers:</p>
+	
+	<div id="fact-box" class="fact-box">
+		Click the button to learn about 9-1-1 operations!
+	</div>
+	
+	<button onclick="showNextFact()" class="btn">Show Myth vs. Fact</button>
+	</section>
+	
+<!--Section 5 -->
+	<section id="resources" class="card">
+	<h2>Learn more &amp; Support Dispatchers</h2>
+	
+	<p>Explore these organizations dedicated to public safety education and reclassifying 9-1-1 professionals as first responders:</p>
+	
+	<ul>
+		 <li><a href="https://nena.org" target="_blank">NENA: The 9-1-1 Association</a> – Public Education and 9-1-1 standards.</li>
+        <li><a href="https://apcointl.org" target="_blank">APCO International</a> – Advocacy and Training for Public Safety Communications Professionals.</li>
+        <li><a href="https://911.gov" target="_blank">911.gov (National 911 Program)</a> – Official Federal Resources on How 9-1-1 Works.</li>
+	</ul>
+	</section>
+</main>
+
+<footer>
+<p><a href="#top" class="back-to-top">Back to Top</a></p>
+<p> Created by Kyle Franco | IT Administration and Networking | Proudly Supporting the Thin Gold Line | <a href="cis120_updated_portfolio_page_v3.html">Back to Portfolio</a></p>
+</footer>
+
+<script>
+	const facts = [
+		"MYTH: Dispatchers have to trace a call for 60 seconds to find you. REALITY: Wireless location technology starts working immediately, telling the dispatcher your exact location is still the fastest and best method.",
+		"MYTH: Dispatchers just answer the phone and transfer calls. REALITY: Most dispatchers are trained and certified in Emergency Medical Dispatch (EMD) and are able to provide life-saving instructions before paramedics arrive.",
+		"MYTH: Dispatchers are legally recognized as first responders everywhere. REALITY: Many states and federal agencies still classify them as clerical employees, which advocates are actively trying to change.",
+		"MYTH: Calling 9-1-1 gets you a faster response rather than just calling the non-emergency line for minor issues. REALITY: Calling 9-1-1 for non-emergencies ties up the lines needed in case of life-threatening emergencies."
+	];
+	let currentIndex = 0;
+	
+	function showNextFact() {
+		const box = document.getElementById("fact-box");
+		box.textContent = facts[currentIndex];
+		currentIndex = (currentIndex + 1) % facts.length;
+		}
+	</script>
+	</body>
+	</html>
+		

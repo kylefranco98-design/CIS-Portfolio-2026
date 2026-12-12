@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+    <title>My Favorite Movies</title>
+	<link rel="stylesheet" href="style_v2.css">
+</head>
+<body>
+<header id="top">
+	<div class="badge">MOVIES</div>
+    <h1> My Favorite Movies</h1>
+</header>
+
+<nav class="navbar">
+	   <a href="cis120_updated_portfolio_page_v3.html">Portfolio</a>
+	   <a href="cis120_updated_projects_page_v3.html">My Projects</a>
+       <a href="cis120_updated_html_intro_page_v3.html">Introduction</a>
+       <a href="cis120_911_public_safety.html">9-1-1 Public Safety</a>
+</nav>
+
+<main>
+	<section class="portfolio-container">
+	    <ul id="movieList"></ul>
+	<div class="button-row">
+    <button id="enterMovies" class="btn">Enter Your Own Movies</button>
+	</div>
+	
+	</section>
+	</main>
+	
+	<footer>
+	   <p><a href="#top" class="back-to-top">Back to Top</a></p>
+       <p>Created by Kyle Franco | IT Administration and Networking | Proudly Supporting the Thin Gold Line</p>
+    </footer>    
+	
+    <script>
+        let favoriteMovies = [
+            "Austin Powers International Man of Mystery",
+            "Austin Powers The Spy Who Shagged Me",
+            "Austin Powers in Goldmember",
+            "The Lord of the Rings: Fellowship of the Ring",
+            "The Lord of the Rings: The Two Towers",
+            "The Lord of the Rings: The Return of the King",
+            "To Be or Not to Be",
+            "Young Frankenstein",
+            "Ace Ventura: Pet Detective"
+        ];
+        
+        for (let i = 0; i < favoriteMovies.length; i++) {
+            console.log(favoriteMovies[i]);
+        }
+        //For loop that puts movies into the console
+        
+        const list = document.getElementById("movieList"); 
+        //This grabs the list
+        
+        favoriteMovies.forEach(movie => {
+            const li = document.createElement("li");
+            li.textContent = "I love " + movie + "!";
+            list.appendChild(li);
+        });
+      //Loop that grabs the movies and changes the text to "I love...!" 
+      
+      document.getElementById("enterMovies").addEventListener("click", () => {
+      let userMovies = [];
+      let input;
+      
+      document.querySelector("h1").textContent = "Your Favorite Movies";
+      //This changes the title when the button gets clicked.
+      
+      do {
+      input = prompt("Enter a favorite movie (or 'done' to stop):");
+      if (input && input.toLowerCase() !== "done") {
+      userMovies.push(input);
+      }
+      } while (input && input.toLowerCase() !== "done");
+      //Loop that asks for user input and ends when "done"
+      
+      userMovies.sort();
+      //Sorts alphabetically
+      
+      list.innerHTML = "";
+      userMovies.forEach(movie => {
+      const li = document.createElement("li");
+      li.textContent = "You love " + movie + "!";
+      list.appendChild(li);
+      });
+      //Clear the list and replaces "I love.." with "You love..."
+      for (let i =0; i < userMovies.length; i++) {
+      console.log(userMovies[i]);
+      //Same as the first for loop but puts the user's input in the console
+      }
+      });
+      </script>
+</body>
+</html>

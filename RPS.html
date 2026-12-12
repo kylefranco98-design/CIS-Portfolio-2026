@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Rock, Paper, Scissors!</title>
+    <link rel="stylesheet" href="style_v2.css">
+</head>
+<body>
+<header id="top">
+    <div class="badge">GAME</div>        
+    <h1>Rock, Paper, Scissors!</h1>
+</header>
+
+<nav class="navbar">
+	   <a href="cis120_updated_portfolio_page_v3.html">Portfolio</a>
+	   <a href="cis120_updated_projects_page_v3.html">My Projects</a>
+       <a href="cis120_updated_html_intro_page_v3.html">Introduction</a>
+       <a href="cis120_911_public_safety.html">9-1-1 Public Safety</a>
+</nav>
+
+<main>
+    <section class="portfolio-container">    
+        <h2>Score - You: <span id="playerScore">0</span> | Computer: <span id="compScore">0</span></h2>
+        
+        <div class="button-row">
+        <button id="rock" class="btn">Rock</button>
+        <button id="paper" class="btn">Paper</button>
+        <button id="scissors" class="btn">Scissors</button>
+		<button id="reset" class="btn">Reset</button>
+        </div>           
+         <p id="result"></p>
+        <ul id="history"></ul>
+    </section>
+</main>
+
+ <footer>
+	   <p><a href="#top" class="back-to-top">Back to Top</a></p>
+       <p>Created by Kyle Franco | IT Administration and Networking | Proudly Supporting the Thin Gold Line</p>
+    </footer>    
+
+<script>
+    let choices = ["Rock", "Paper", "Scissors"];
+    let playerScore = 0;
+    let compScore = 0;
+
+    function computerPick() {
+        return choices[Math.floor(Math.random() * choices.length)];
+    }
+
+    function getWinner(player, computer) {
+        if (player === computer) return "tie";
+        if (
+            (player === "Rock" && computer === "Scissors") ||
+            (player === "Paper" && computer === "Rock") ||
+            (player === "Scissors" && computer === "Paper")
+        ) return "win";
+        return "lose";
+    }
+
+    const messages = {
+        win:  (p, c) => `You win! ${p} beats ${c}.`,
+        lose: (p, c) => `You lose! ${c} beats ${p}.`,
+        tie:  (p)    => `It's a tie! Both picked ${p}.`
+    };
+
+    function play(playerChoice) {
+        const computerChoice = computerPick();
+        const outcome = getWinner(playerChoice, computerChoice);
+
+        if (outcome === "win") playerScore++;
+        if (outcome === "lose") compScore++;
+
+        document.getElementById("playerScore").textContent = playerScore;
+        document.getElementById("compScore").textContent = compScore;
+        document.getElementById("result").textContent = messages[outcome](playerChoice, computerChoice);
+
+        const li = document.createElement("li");
+        li.textContent = `${playerChoice} vs ${computerChoice} - ${outcome}`;
+        document.getElementById("history").appendChild(li);
+    }
+
+    ["rock", "paper", "scissors"].forEach(id => {
+        document.getElementById(id).addEventListener("click", () => play(id.charAt(0).toUpperCase() + id.slice(1)));
+	});
+	
+		document.getElementById("reset").addEventListener("click", () => {
+        playerScore = 0;
+        compScore = 0;
+        document.getElementById("playerScore").textContent = 0;
+        document.getElementById("compScore").textContent = 0;
+        document.getElementById("result").textContent = "";
+        document.getElementById("history").innerHTML = "";
+	});
+    
+</script>
+</body>
+</html>   
